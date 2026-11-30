@@ -10,8 +10,9 @@ Use it for features, debugging, refactoring and code review. It does not impose
 a fixed development ceremony, replace project instructions or turn unrelated
 writing and research into coding tasks.
 
-Version: 0.3.1. The optional lifecycle hook uses the Python standard library.
-One shared Skill is packaged for Codex, Claude Code, Kimi Code, zCode and Grok Build.
+Version: 0.4.0. The optional lifecycle hook uses the Python standard library.
+One shared Skill is packaged for Codex, Claude Code, Kimi Code, zCode, Grok Build and
+Antigravity.
 
 ## Install and use
 
@@ -49,6 +50,21 @@ Other Agent Skills hosts can load
 `plugins/building-rules/skills/building-rules` as a portable Skill. Without a
 compatible hook, invoke it explicitly and read its core from the Skill.
 
+### Antigravity
+
+```sh
+agy plugin install https://github.com/rocky2431/building-rule-skill/tree/main/plugins/building-rules
+```
+
+The native manifest in `.antigravity-plugin/` makes Antigravity load the Skill only.
+It does not load this package's hooks, so no lifecycle event supplies the core: invoke
+the Skill explicitly or let the host select it, and read the core from the Skill.
+`agy` has no plugin update command; running the install command again replaces the
+installed copy. Checked on 2026-11-29 with `agy` 1.5.20 from a local copy of this
+directory: `agy plugin validate` passes, and `agy plugin install` into a throwaway
+home lists one skill and no hooks, both in an empty home and over a 0.3.1 copy
+installed with a converted hook. The Skill has not been run in an Antigravity session.
+
 ## What loads
 
 | Surface | Entry |
@@ -57,6 +73,7 @@ compatible hook, invoke it explicitly and read its core from the Skill.
 | zCode | Session start, resume, clear and compaction |
 | Kimi Code | UserPromptSubmit before the next user-origin model request |
 | Grok Build | First PostToolUse after startup, resume or compaction |
+| Antigravity | Explicit or host-selected invocation; no hook loads |
 | Portable Skill | Explicit or host-selected invocation |
 
 Hook support depends on the installed host and trust settings. Kimi's entry does

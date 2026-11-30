@@ -8,8 +8,8 @@ Building Rules 帮助 coding agent 完整交付约定功能，并控制调查、
 适用于功能开发、修复、重构和代码审查。插件遵守用户要求与项目规则；
 普通写作、事实问答与非工程研究无需加载工程流程。
 
-版本：0.3.1。可选生命周期 hook 仅使用 Python 标准库。
-共享 Skill 提供 Codex、Claude Code、Kimi Code、zCode 和 Grok Build 的原生插件包。
+版本：0.4.0。可选生命周期 hook 仅使用 Python 标准库。
+共享 Skill 提供 Codex、Claude Code、Kimi Code、zCode、Grok Build 和 Antigravity 的原生插件包。
 
 ## 安装与使用
 
@@ -45,6 +45,20 @@ SessionStart 事件。Codex 和 Claude Code 另外加载 `hooks/subagent.json`�
 `plugins/building-rules/skills/building-rules`。
 没有兼容 hook 时，显式调用 Skill 并按其指引读取核心。
 
+### Antigravity
+
+```sh
+agy plugin install https://github.com/rocky2431/building-rule-skill/tree/main/plugins/building-rules
+```
+
+`.antigravity-plugin/` 里的原生清单让 Antigravity 只加载 Skill，不加载本插件包的 hook，
+因此没有生命周期事件提供核心：显式调用 Skill 或由宿主自动选择，并按其指引读取核心。
+`agy` 没有插件更新命令；再次运行安装命令会替换已安装的副本。
+2026-11-29 使用 `agy` 1.5.20 对本目录的本地副本做了核对：`agy plugin validate` 通过；
+`agy plugin install` 装进一次性 home 目录后列出 1 个 Skill、没有 hook，
+空目录和覆盖带转换 hook 的 0.3.1 副本两种情况都是如此。
+尚未在 Antigravity 会话中运行过这个 Skill。
+
 ## 加载范围
 
 | 宿主 | 入口 |
@@ -53,6 +67,7 @@ SessionStart 事件。Codex 和 Claude Code 另外加载 `hooks/subagent.json`�
 | zCode | 启动、恢复、清空、压缩后 |
 | Kimi Code | UserPromptSubmit，在下一条用户消息发起的模型请求前 |
 | Grok Build | 启动、恢复或压缩后的第一次 PostToolUse |
+| Antigravity | 显式调用或宿主自动选择；不加载 hook |
 | 仅支持 Skill 的宿主 | 显式调用或宿主自动选择 |
 
 执行取决于宿主版本和信任设置。Kimi 的入口不证明没有新用户消息时也能在自主续跑中恢复。

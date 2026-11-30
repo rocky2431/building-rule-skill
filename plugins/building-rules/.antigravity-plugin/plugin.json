@@ -1,0 +1,12 @@
+{
+  "name": "building-rules",
+  "displayName": "Building Rules",
+  "version": "0.4.0",
+  "description": "Deliver complete engineering outcomes with proportionate investigation, implementation, verification and records. On Antigravity only the Skill loads; this package's hooks do not run there.",
+  "author": {
+    "name": "rocky2431",
+    "url": "https://github.com/rocky2431"
+  },
+  "repository": "https://github.com/rocky2431/building-rule-skill",
+  "license": "MIT"
+}
